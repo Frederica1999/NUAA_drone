@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Composite Controller Design for Collision-Free Safe Tracking of Quadrotor UAVs</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Times New Roman', Times, Georgia, serif;
+      background: #fff;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 40px 28px 60px;
+    }
+
+    /* ── Title ── */
+    h1.paper-title {
+      text-align: center;
+      font-size: 28px;
+      line-height: 1.3;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    /* ── Authors ── */
+    .authors {
+      text-align: center;
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+    .authors i {
+      font-size: 15px;
+      color: #555;
+    }
+
+    /* ── Affiliations ── */
+    .affiliations {
+      text-align: center;
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+    .affiliations sup {
+      font-size: 11px;
+    }
+
+    /* ── Link buttons ── */
+    .links-bar {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+    .links-bar a {
+      display: inline-block;
+      margin: 4px 8px;
+      padding: 10px 22px;
+      background: #222;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .links-bar a:hover {
+      background: #444;
+    }
+
+    /* ── Section headings ── */
+    h2 {
+      font-size: 22px;
+      border-bottom: 2px solid #222;
+      padding-bottom: 6px;
+      margin-top: 42px;
+      margin-bottom: 16px;
+    }
+
+    /* ── Figures ── */
+    figure {
+      text-align: center;
+      margin: 28px 0;
+    }
+    figure img {
+      max-width: 100%;
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+    }
+    figure figcaption {
+      font-size: 14px;
+      color: #666;
+      margin-top: 8px;
+    }
+
+    /* ── Abstract ── */
+    .abstract-text {
+      text-align: justify;
+      font-size: 16px;
+    }
+
+    /* ── Contributions + side figure ── */
+    .contrib-row {
+      overflow: hidden;  /* clearfix for float */
+    }
+    .contrib-figure {
+      float: right;
+      width: 45%;
+      margin-left: 28px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .contrib-figure img {
+      max-width: 100%;
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+    }
+    .contrib-figure figcaption {
+      font-size: 13px;
+      color: #666;
+      margin-top: 6px;
+    }
+    .contrib-list ol {
+      padding-left: 20px;
+    }
+    .contrib-list ol li {
+      margin-bottom: 14px;
+      text-align: justify;
+      font-size: 15px;
+    }
+
+    /* ── Video section ── */
+    .video-container {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;  /* 16:9 */
+      margin: 16px 0;
+    }
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 4px;
+    }
+    .backup-link {
+      text-align: center;
+      font-size: 14px;
+    }
+    .backup-link a {
+      color: #0969da;
+      text-decoration: none;
+    }
+    .backup-link a:hover {
+      text-decoration: underline;
+    }
+
+    /* ── Footer ── */
+    footer {
+      margin-top: 48px;
+      padding-top: 18px;
+      border-top: 1px solid #ddd;
+      text-align: center;
+      font-size: 13px;
+      color: #888;
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        padding: 20px 16px 40px;
+      }
+      h1.paper-title {
+        font-size: 22px;
+      }
+      .contrib-figure {
+        float: none;
+        width: 100%;
+        margin-left: 0;
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <!-- ==================== 标题 ==================== -->
+    <h1 class="paper-title">
+      Composite Controller Design for the Collision-Free Safe Tracking<br>
+      of Quadrotor UAVs Based on Control Barrier Functions
+    </h1>
+
+    <!-- ==================== 作者 ==================== -->
+    <p class="authors">
+      Zhenhua Zhao<sup>1</sup>, <i>Member, IEEE</i>,
+      Fangzheng Li<sup>1</sup>,
+      Bin Jiang<sup>1</sup>, <i>Fellow, IEEE</i>,
+      Jun Yang<sup>2</sup>, <i>Fellow, IEEE</i>,
+      Shihong Ding<sup>3</sup>, <i>Senior Member, IEEE</i>
+    </p>
+
+    <!-- ==================== 作者单位 ==================== -->
+    <p class="affiliations">
+      <sup>1</sup> College of Automation Engineering, Nanjing University of Aeronautics and Astronautics, Nanjing 211106, China<br>
+      <sup>2</sup> Robotics and Autonomous Systems Thrust, Systems Hub, The Hong Kong University of Science and Technology, Guangzhou 511453, China<br>
+      <sup>3</sup> School of Electrical and Information Engineering, Jiangsu University, Zhenjiang 212013, China
+    </p>
+
+    <!-- ==================== 链接按钮 ==================== -->
+    <div class="links-bar">
+      <a href="https://www.bilibili.com/video/BV1D8ga6MERF" target="_blank" rel="noopener noreferrer">▶ Video (Bilibili)</a>
+      <a href="https://drive.google.com/file/d/1IZ5keRWbnjerZ5Tg87N344wE7dkcsTC9/view?usp=sharing" target="_blank" rel="noopener noreferrer">▶ Video (Google Drive)</a>
+    </div>
+
+    <!-- ==================== 控制框图 ==================== -->
+    <figure>
+      <img src="image/control diagram.png" alt="Control block diagram">
+    </figure>
+
+    <!-- ==================== Summary Video ==================== -->
+    <h2>Summary Video</h2>
+    <div class="video-container">
+      <iframe
+        src="https://drive.google.com/file/d/1IZ5keRWbnjerZ5Tg87N344wE7dkcsTC9/preview"
+        title="Summary Video"
+        allow="autoplay; fullscreen"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <p class="backup-link">
+      <a href="https://drive.google.com/file/d/1IZ5keRWbnjerZ5Tg87N344wE7dkcsTC9/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+      </a>
+    </p>
+
+    <!-- ==================== Abstract ==================== -->
+    <h2>Abstract</h2>
+    <p class="abstract-text">
+      This paper addresses the safety-critical trajectory tracking control problem of quadrotor unmanned aerial vehicles (UAVs) subject to external disturbances, actuator faults, and obstacle-rich environments. A novel disturbance-observer-enhanced control barrier function (DOB-EEC-CBF) scheme and a composite super-twisting sliding mode (CSTSM) controller are proposed within a quadratic programming (QP) framework. The advantages are threefold: 1) the conservatism of traditional CBF-based methods is effectively reduced by utilizing quantitative error bounds of estimation error quantified disturbance observers (EEQ-DOs) in the QP process; 2) finite-time convergence of tracking errors to a bounded region is guaranteed and chattering is completely eliminated; 3) the unified QP architecture achieves collision-free tracking and guarantees precise tracking on resource-limited hardware. Experiments on a 1.5 kg self-developed quadrotor UAV equipped with a Pixhawk 6C Mini flight controller and an RK3588S-powered on-board computer were carried out under wind disturbances and static obstacles, to validate the computational efficiency and robustness.
+    </p>
+
+    <!-- ==================== Contributions + 系统信号图 ==================== -->
+    <h2>Contributions</h2>
+    <div class="contrib-row">
+      <div class="contrib-figure">
+        <img src="image/system.png" alt="System signal flow diagram">
+      </div>
+      <div class="contrib-list">
+        <ol>
+          <li>
+            <strong>Real-time obstacle avoidance with disturbance compensation:</strong>
+            A strategy integrating estimation error quantified disturbance observers (EEQ-DOs) with CBF backstepping is proposed to ensure collision-free flight under lumped disturbances. Unlike existing CBF methods that rely on preset disturbance bounds or additional mitigation terms for disturbance estimation errors, the proposed approach actively compensates for lumped disturbances via quantitative error bounds, thereby reducing conservativeness and control-input complexity.
+          </li>
+          <li>
+            <strong>Chattering-free composite super-twisting controller:</strong>
+            A composite super-twisting continuous controller is presented, which replaces discontinuous switching terms with nonsmooth ones and leverages continuous observers (EEQ-DOs and GPIOs). The proposed controller eliminates chattering completely and guarantees finite-time bounded convergence of tracking errors.
+          </li>
+          <li>
+            <strong>Unified collision-free tracking architecture:</strong>
+            A collision-free tracking architecture for quadrotors in cluttered environments is established by unifying the composite controller and the DOB-EEC-CBF scheme. The efficacy of the integrated approach is validated via flight experiments, demonstrating its real-world applicability.
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- ==================== Footer ==================== -->
+
+  </div>
+</body>
+</html>
